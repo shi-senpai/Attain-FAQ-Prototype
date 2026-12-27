@@ -1,5 +1,7 @@
 # Attain FAQ Prototype
 
+**[View the live prototype](https://shi-senpai.github.io/Attain-FAQ-Prototype/)**
+
 A UI/UX prototype of an FAQ site for Attain, an AI-powered homebuying startup. It explains, in plain language, how the AI advisor "Atty" works, what happens to customers' data, and when a person steps in.
 
 ![Home page of the FAQ prototype](screenshot.png)
@@ -22,7 +24,7 @@ Attain's AI works with very personal information, such as income, credit reports
 
 ## Try it
 
-Download `index.html` and open it in a browser. There is nothing to install.
+Open the [live prototype](https://shi-senpai.github.io/Attain-FAQ-Prototype/). There is nothing to download or install.
 
 ## Built with
 
