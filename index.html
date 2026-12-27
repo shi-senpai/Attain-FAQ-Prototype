@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#00783A">
+<title>FAQ: Atty, AI and your data · Attain</title>
+<meta name="description" content="Questions, answered: how Atty uses AI, what happens to your data, and when a person steps in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --green:#00783A;--green-d:#005C2C;--olive:#2C3317;--ink:#0A0A0A;--text:#3E3E38;--muted:#56564F;--soft:#8A8A82;
+ --line:#E7E6DF;--warm:#F7F5EF;--mint:#E9F2EA;--tbc:#FFE9A8;
+ --display:-apple-system,BlinkMacSystemFont,'SF Pro Display',Inter,system-ui,sans-serif;
+ --sans:'Hanken Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+ --mono:'Space Mono',ui-monospace,Menlo,monospace;
+ --ease:cubic-bezier(.16,1,.3,1);--wrap:1180px;--head:68px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:16.5px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);color:var(--ink);margin:0;font-weight:800;letter-spacing:-.03em}
+p{margin:0 0 1em}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+main:focus,main:focus-visible{outline:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.narrow{max-width:860px;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;z-index:90;text-decoration:none}
+.skip:focus{top:12px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 12px var(--mono);letter-spacing:1.68px;text-transform:uppercase;color:var(--soft);margin-bottom:16px}
+.thead p.eyebrow,.whyhero p.eyebrow{font-size:12px;color:var(--soft);margin-bottom:16px;max-width:none}
+.eyebrow::before{content:"";width:7px;height:7px;background:var(--green)}
+
+/* prototype note */
+mark.tbc{background:var(--tbc);color:inherit;padding:0 2px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+body.customer mark.tbc{background:none;padding:0}
+.proto{background:var(--olive);color:#E9EDD8;font-size:13.5px}
+.proto .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:40px;padding-top:6px;padding-bottom:6px}
+.proto b{color:#fff}
+.proto i{font-style:normal;background:var(--tbc);color:var(--ink);padding:0 5px;border-radius:3px}
+.proto button{flex:none;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;color:#fff}
+.proto button:hover{background:rgba(255,255,255,.1)}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,250,246,.92);backdrop-filter:saturate(1.3) blur(14px);-webkit-backdrop-filter:saturate(1.3) blur(14px);box-shadow:0 1px 0 var(--line);view-transition-name:header}
+.top .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;height:var(--head)}
+.logo{font-family:var(--display);font-weight:800;font-size:27px;letter-spacing:-.055em;color:var(--ink);text-decoration:none;line-height:1}
+.nav{display:flex;gap:2px;justify-self:center}
+.nav a{white-space:nowrap;text-decoration:none;font-weight:500;font-size:14.5px;padding:8px 13px;border-radius:99px;color:#2B2B27;transition:background .2s}
+.nav a:hover{background:rgba(0,0,0,.04)}
+.nav a[aria-current="page"]{color:var(--green);font-weight:650}
+.right{display:flex;align-items:center;gap:12px}
+#header-slot{width:260px}
+.cta{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:99px;background:var(--green);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(0,120,58,.6);transition:background .2s,transform .2s}
+.cta:hover{background:var(--green-d);transform:translateY(-1px)}
+
+/* search */
+.search{position:relative;view-transition-name:search;width:100%}
+.sbox{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:0 8px 0 20px;height:56px;transition:box-shadow .25s,border-color .25s}
+.sbox:focus-within{border-color:var(--green);box-shadow:0 0 0 5px var(--mint)}
+.sbox svg{flex:none;color:var(--ink)}
+.sbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:17px;height:100%;color:var(--ink)}
+.sbox input::placeholder{color:#9A9A92}
+.sbox input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.go{flex:none;height:44px;padding:0 22px;border-radius:99px;background:var(--green);color:#fff;font-weight:700;font-size:15px;transition:background .2s}
+.go:hover{background:var(--green-d)}
+.search.big .sbox{height:66px;padding-left:24px;border-color:var(--ink);box-shadow:0 20px 50px -30px rgba(0,0,0,.35)}
+.search.big .sbox:focus-within{border-color:var(--green);box-shadow:0 0 0 5px var(--mint),0 20px 50px -30px rgba(0,0,0,.35)}
+.search.big input{font-size:18.5px}
+.search.small .sbox{height:40px;padding-left:14px;background:#fff}
+.search.small input{font-size:14.5px}
+.search.small .go{display:none}
+.search.small svg{width:16px;height:16px}
+.pop{position:absolute;left:0;right:0;top:calc(100% + 10px);min-width:340px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px -30px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.05);padding:8px;max-height:min(70vh,600px);overflow:auto;opacity:0;transform:translateY(-6px) scale(.985);transform-origin:top center;pointer-events:none;transition:opacity .18s,transform .25s var(--ease);z-index:40}
+.search.small .pop{left:auto;right:0;width:440px}
+.pop.open{opacity:1;transform:none;pointer-events:auto}
+.pop h4{margin:12px 12px 6px;font:700 11px var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--soft)}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.opt[aria-selected="true"]{background:var(--warm)}
+.opt .t{font-weight:600;line-height:1.35}
+.opt .meta{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.opt .ico{flex:none;width:26px;height:26px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:var(--green);margin-top:1px}
+.opt.best{display:block;background:var(--warm);border:1px solid var(--line);padding:16px 18px;margin-bottom:4px}
+.opt.best[aria-selected="true"]{border-color:var(--green)}
+.opt.best .t{font:700 18px/1.3 var(--display);letter-spacing:-.01em;display:block;margin-bottom:6px}
+.opt.best .ans{color:var(--text);font-size:15px;line-height:1.55;display:block}
+.opt.best .hint{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:13px;color:var(--green);font-weight:700}
+.empty{padding:14px 14px 6px;color:var(--text);font-size:15px}
+.empty strong{color:var(--ink)}
+
+/* layout */
+main{min-height:60vh}
+.view{padding-bottom:20px}
+@media (prefers-reduced-motion:no-preference){main.enter .view{animation:enter .5s var(--ease) both}}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--muted);padding:28px 0 22px}
+.crumbs a{text-decoration:none;color:var(--muted)}
+.crumbs a:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.crumbs span[aria-hidden]{color:#C4C3BA}
+.band{background:var(--warm)}
+
+/* home */
+.home{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:64px;align-items:center;padding:64px 0 72px}
+.home h1{font-size:clamp(44px,5.6vw,76px);line-height:1;letter-spacing:-.045em;margin-bottom:20px}
+.home .sub{font-size:19px;color:var(--muted);max-width:44ch;margin-bottom:30px}
+#home-slot{max-width:640px;position:relative;z-index:6}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;max-width:640px}
+.chips button{border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14.5px;font-weight:500;color:var(--ink);background:#fff;transition:border-color .2s,background .2s}
+.chips button:hover{border-color:var(--green);background:var(--mint)}
+.art{margin:0;justify-self:end;width:100%;max-width:380px;aspect-ratio:3/4;border-radius:999px 999px 28px 28px;overflow:hidden;background:#F9EEE4}
+.art img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block}
+@media (prefers-reduced-motion:no-preference){
+ .art img{animation:artIn 1.4s var(--ease) both}
+ .home>div>*{animation:enter .9s var(--ease) both}
+ .home h1{animation-delay:.05s}.home .sub{animation-delay:.1s}#home-slot{animation-delay:.15s}.chips{animation-delay:.2s}
+}
+@keyframes artIn{from{transform:scale(1.1);opacity:0}}
+.sec{padding:80px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}
+.sec-head h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.door{display:flex;flex-direction:column;gap:10px;min-height:220px;background:#fff;border-radius:24px;padding:28px;text-decoration:none;color:inherit;border:1px solid var(--line);transition:border-color .25s,transform .35s var(--ease),box-shadow .35s}
+.door:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(0,0,0,.25)}
+.door .ey{font:700 11px var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--soft)}
+.door h3{font-size:28px;line-height:1.1}
+.door p{margin:0;color:var(--muted);flex:1}
+.door .go-ico{align-self:flex-end;width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:background .25s,transform .35s var(--ease)}
+.door:hover .go-ico{background:var(--green);transform:rotate(-45deg)}
+
+/* Attain-style accordion */
+.faq-list{border-bottom:1px solid var(--line)}
+.row{border-top:1px solid var(--line)}
+.fbtn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;cursor:pointer}
+.fq{font:600 20px/1.35 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.fbtn:hover .fq{color:var(--green)}
+.ficon{flex:none;position:relative;width:28px;height:28px;border-radius:50%;border:1.5px solid #C9C8BF;transition:background .25s,border-color .25s,transform .45s var(--ease)}
+.ficon::before,.ficon::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.8px;background:var(--ink);transform:translate(-50%,-50%);transition:background .25s}
+.ficon::after{transform:translate(-50%,-50%) rotate(90deg)}
+.row.open .ficon{background:var(--green);border-color:var(--green);transform:rotate(135deg)}
+.row.open .ficon::before,.row.open .ficon::after{background:#fff}
+.fpanel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.row.open .fpanel{grid-template-rows:1fr}
+.fpanel>div{overflow:hidden;min-height:0}
+.fans{padding:0 0 26px;max-width:640px;opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .45s var(--ease)}
+.row.open .fans{opacity:1;transform:none;transition-delay:.06s}
+.fans p{font-size:15.5px;color:var(--muted);line-height:1.65;margin-bottom:14px}
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;color:var(--green);text-decoration:none}
+.more:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* topic */
+.thead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;padding-bottom:44px}
+.thead h1{font-size:clamp(44px,6vw,80px);line-height:.98;letter-spacing:-.05em}
+.thead p{font-size:19px;color:var(--muted);margin:0;max-width:38ch}
+.feature{background:var(--warm);border-radius:28px;padding:36px;margin-bottom:64px}
+.feature h2{font-size:26px;margin-bottom:4px}
+.feature .sub{color:var(--muted);margin-bottom:24px;max-width:60ch}
+.groups{display:grid;gap:56px;padding-bottom:40px}
+.group h2{font:700 12px var(--mono);letter-spacing:1.68px;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+
+/* answer page */
+.answer{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:72px;align-items:start}
+.answer h1{font-size:clamp(34px,4.2vw,54px);line-height:1.05;letter-spacing:-.04em;margin:0 0 22px;max-width:18ch}
+.lead{font-size:21px;line-height:1.5;color:var(--ink);font-weight:500;margin:0 0 28px;max-width:40ch}
+.prose{max-width:64ch}
+.prose p,.prose li{color:var(--text)}
+.prose ul{padding-left:20px;margin:0 0 1em}
+.prose li{margin-bottom:8px}
+.prose b{color:var(--ink)}
+.prose a{color:var(--green);text-underline-offset:3px}
+.source{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:26px;max-width:64ch}
+.source a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.aside{position:sticky;top:calc(var(--head) + 28px);display:flex;flex-direction:column;gap:14px}
+.ask{background:var(--olive);color:#fff;border-radius:24px;padding:26px}
+.ask h2{color:#D9E0C2;font:700 11px var(--mono);letter-spacing:1.4px;text-transform:uppercase;margin-bottom:12px}
+.ask q{display:block;font:600 20px/1.35 var(--display);letter-spacing:-.01em;quotes:"“" "”";margin-bottom:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:99px;font-weight:700;font-size:14.5px;text-decoration:none;transition:background .2s}
+.btn.light{background:#fff;color:var(--olive)}
+.btn.light:hover{background:#EEF1E2}
+.btn.green{background:var(--green);color:#fff}
+.btn.green:hover{background:var(--green-d)}
+.btn.line{border:1.5px solid var(--ink);color:var(--ink)}
+.btn.line:hover{background:var(--warm)}
+.help{border:1px solid var(--line);border-radius:24px;padding:22px 24px}
+.help h2{font-size:18px;margin-bottom:6px;letter-spacing:-.01em}
+.help p{font-size:15px;color:var(--muted);margin-bottom:14px}
+.related{margin-top:72px;padding-top:12px}
+.related>h2{font:700 12px var(--mono);letter-spacing:1.68px;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.rlist{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}
+.rlink{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font:600 17px/1.35 var(--display)}
+.rlink .t{transition:color .2s}
+.rlink:hover .t{color:var(--green)}
+.rlink .arr{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid #C9C8BF;display:grid;place-items:center;transition:all .3s var(--ease)}
+.rlink:hover .arr{background:var(--green);border-color:var(--green);color:#fff;transform:translateX(3px)}
+.pager{display:flex;justify-content:space-between;gap:20px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.pager a{text-decoration:none;max-width:45%;color:var(--ink)}
+.pager small{display:block;color:var(--muted);font-size:13px}
+.pager b{font-weight:650}
+.pager a:hover b{color:var(--green)}
+.pager .next{text-align:right;margin-left:auto}
+
+/* contact band */
+.contact{background:var(--olive);color:#E9EDD8;border-radius:28px;padding:44px;display:grid;grid-template-columns:1fr 1.6fr;gap:40px;align-items:center}
+.contact h2{color:#fff;font-size:34px;line-height:1.05;margin-bottom:8px}
+.contact p{margin:0;opacity:.85}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.way{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px;text-decoration:none;color:#fff;transition:background .25s}
+.way:hover{background:rgba(255,255,255,.13)}
+.way b{display:block;margin-bottom:4px}
+.way span{display:block;font-size:14px;opacity:.75}
+
+/* widgets */
+.flow{display:grid;grid-template-columns:170px minmax(0,1fr) 300px;position:relative}
+.flow svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.flow .you{align-self:center;background:var(--ink);color:#fff;border-radius:18px;padding:18px;z-index:1}
+.flow .you b{display:block;font:700 18px var(--display);margin-bottom:4px}
+.flow .you span{font-size:13px;opacity:.75;line-height:1.45;display:block}
+.flow .dests{display:flex;flex-direction:column;gap:7px;padding:0 24px 0 90px;z-index:1}
+.dest{display:block;background:#fff;border:1.5px solid transparent;border-radius:14px;padding:9px 14px;transition:border-color .2s,transform .35s var(--ease)}
+.dest b{display:block;color:var(--ink);font-size:15px;line-height:1.25}
+.dest small{display:block;color:var(--muted);font-size:13px}
+.dest[aria-pressed="true"]{border-color:var(--green);transform:translateX(5px)}
+.fdetail{background:#fff;border-radius:20px;padding:22px;align-self:center;z-index:1;font-size:15.5px}
+.fdetail h3{font-size:21px;margin:0 0 10px}
+.fdetail dt{font:700 11px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--soft);margin-top:12px}
+.fdetail dd{margin:3px 0 0;color:var(--ink)}
+.fdetail dl{margin:0}
+.line{fill:none;stroke:#D4D2C6;stroke-width:1.4}
+.line.on{stroke:var(--green);stroke-width:2.4;stroke-dasharray:6 6;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.swap{animation:swap .45s var(--ease) both}
+@keyframes swap{from{opacity:0;transform:translateY(6px)}}
+.legend{display:flex;gap:18px;font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:11px;height:11px;border-radius:3px;background:var(--green)}
+.legend i.p{background:#E58A48}
+.journey{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px}
+.step{display:flex;flex-direction:column;gap:10px;padding:12px 12px 14px;border-radius:16px;background:#fff;border:1.5px solid transparent;transition:border-color .2s}
+.step[aria-pressed="true"]{border-color:var(--green)}
+.step .num{font:700 11px var(--mono);letter-spacing:1.2px;color:var(--soft)}
+.step b{color:var(--ink);font-size:15px;line-height:1.25;min-height:2.5em}
+.bar{display:flex;height:70px;flex-direction:column;border-radius:9px;overflow:hidden}
+.bar i{display:block;background:var(--green)}
+.bar i+i{background:#E58A48;flex:1}
+.step .flag{font-size:12px;font-weight:700;color:var(--muted)}
+.jd .jdetail{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:#fff;border-radius:20px;padding:22px 24px}
+.jdetail h4{font:700 11px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--soft);margin:0 0 6px}
+.jdetail p{margin:0;color:var(--ink)}
+.costs{background:var(--warm);border-radius:22px;padding:24px;margin:4px 0 18px;max-width:640px}
+.costs .total{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.costs .total strong{font:800 42px var(--display);color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.costs .stack{display:flex;height:14px;border-radius:99px;overflow:hidden;background:#fff;margin-bottom:16px}
+.costs .stack span{transition:width .55s var(--ease)}
+.costs .toggles{display:flex;flex-wrap:wrap;gap:8px}
+.costs .toggles button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--ink)}
+.costs .toggles button[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:#fff}
+.costs .fine{font-size:13px;color:var(--muted);margin:12px 0 0}
+
+/* why page */
+.whyhero{padding:20px 0 64px;max-width:900px}
+.whyhero h1{font-size:clamp(40px,5.2vw,70px);line-height:1;letter-spacing:-.045em;margin-bottom:24px}
+.whyhero p{font-size:20px;color:var(--muted);max-width:52ch;margin:0}
+.wsec{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;padding:72px 0;border-top:1px solid var(--line)}
+.wsec h2{font-size:clamp(30px,3.4vw,42px);line-height:1.05}
+.wsec .prose p{font-size:17.5px}
+.commit{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.commit div{background:#fff;border-radius:22px;padding:24px;border:1px solid var(--line)}
+.commit .ck{width:30px;height:30px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;margin-bottom:14px}
+.commit h3{font-size:19px;letter-spacing:-.015em;margin-bottom:6px}
+.commit p{margin:0;font-size:15px;color:var(--muted)}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tips li{display:grid;grid-template-columns:1fr;padding:18px 0;border-top:1px solid var(--line)}
+.tips li:last-child{border-bottom:1px solid var(--line)}
+.tips b{font:600 19px var(--display);color:var(--ink);letter-spacing:-.01em;margin-bottom:2px}
+.tips span{color:var(--muted)}
+
+footer{margin-top:72px;border-top:1px solid var(--line);padding:32px 0 44px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{color:var(--ink);text-underline-offset:3px}
+footer .logo{font-size:22px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-size:15px;opacity:0;transition:opacity .25s,transform .35s var(--ease);pointer-events:none;z-index:60}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* view transitions */
+::view-transition-old(root){animation:vt-out .26s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .55s var(--ease) .06s both}
+html[data-dir="back"]::view-transition-old(root){animation-name:vt-out-back}
+html[data-dir="back"]::view-transition-new(root){animation-name:vt-in-back}
+@keyframes vt-out{to{opacity:0;transform:translateX(-28px)}}
+@keyframes vt-in{from{opacity:0;transform:translateX(40px)}}
+@keyframes vt-out-back{to{opacity:0;transform:translateX(28px)}}
+@keyframes vt-in-back{from{opacity:0;transform:translateX(-40px)}}
+::view-transition-group(search),::view-transition-group(title){animation-duration:.6s;animation-timing-function:var(--ease)}
+::view-transition-old(title),::view-transition-new(title){height:100%;width:auto;object-fit:none;object-position:left top}
+::view-transition-old(title){animation:fade-out .25s both}
+::view-transition-new(title){animation:fade-in .35s .12s both}
+::view-transition-old(search),::view-transition-new(search){height:100%}
+@keyframes fade-out{to{opacity:0}}
+@keyframes fade-in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+ .fpanel,.fans,.ficon{transition:none!important}
+ .line.on{animation:none}
+}
+
+/* responsive */
+@media (max-width:1100px){
+ .nav a{padding:8px 9px;font-size:14px}
+ #header-slot{width:200px}
+}
+@media (max-width:980px){
+ .top .wrap{grid-template-columns:auto 1fr;grid-template-areas:'logo right' 'nav nav';height:auto;padding-top:10px;padding-bottom:8px;gap:6px 16px}
+ .logo{grid-area:logo}.right{grid-area:right;justify-self:end}.nav{grid-area:nav;justify-self:start;overflow-x:auto;max-width:100%;scrollbar-width:none;margin:0 -10px}
+ .nav::-webkit-scrollbar{display:none}
+ .home{grid-template-columns:1fr;padding:40px 0 48px}
+ .art{display:none}
+ .doors{grid-template-columns:1fr}
+ .door{min-height:0}
+ .thead,.wsec{grid-template-columns:1fr;gap:18px}
+ .flow{grid-template-columns:1fr;gap:12px}
+ .flow svg.lines{display:none}
+ .flow .dests{padding:0}
+ .answer{grid-template-columns:minmax(0,1fr);gap:36px}
+ .answer>*{min-width:0}
+ .aside{position:static}
+ .journey{grid-template-columns:repeat(3,1fr)}
+ .contact{grid-template-columns:1fr}
+ .commit{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+ body{font-size:16px}
+ .wrap{padding:0 20px}
+ .proto .wrap{flex-direction:column;align-items:flex-start;gap:6px}
+ #header-slot{width:150px}
+ .cta{display:none}
+ .nav a{padding:7px 8px;font-size:13.5px}
+ .search.small .pop{width:auto;left:-140px;right:-10px;min-width:0}
+ .search.big .sbox{height:58px;padding-left:18px}
+ .search.big input{font-size:16.5px}
+ .search.big .go{display:none}
+ .home h1{font-size:46px}
+ .sec{padding:56px 0}
+ .feature{padding:20px;border-radius:22px}
+ .fq{font-size:17.5px}
+ .journey{grid-template-columns:repeat(2,1fr)}
+ .jd .jdetail{grid-template-columns:1fr}
+ .rlist{grid-template-columns:1fr}
+ .ways,.commit{grid-template-columns:1fr}
+ .contact{padding:26px}
+ .pager{flex-direction:column}.pager a{max-width:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="proto" id="proto"><div class="wrap"><span><b>Prototype for Attain.</b> <i>Highlighted text</i> is suggested copy that Attain needs to confirm before launch.</span><button type="button" id="proto-toggle" aria-pressed="false">Preview as a customer</button></div></div>
+<header class="top" id="top">
+ <div class="wrap">
+  <a class="logo" href="#/" data-link aria-label="Attain FAQ home">attain</a>
+  <nav class="nav" aria-label="FAQ sections">
+   <a href="#/atty" data-link data-nav="atty">Meet Atty</a>
+   <a href="#/privacy" data-link data-nav="privacy">Your data</a>
+   <a href="#/governance" data-link data-nav="governance">Who’s in charge</a>
+   <a href="#/why" data-link data-nav="why">Why it matters</a>
+  </nav>
+  <div class="right"><div id="header-slot"></div><a class="cta" href="https://www.attain.app/download/" target="_blank" rel="noopener">See where you stand</a></div>
+ </div>
+</header>
+
+<div class="search" id="search">
+ <div class="sbox" role="search">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+  <label class="sr" for="q">Ask a question</label>
+  <input id="q" type="search" role="combobox" aria-expanded="false" aria-controls="pop" aria-autocomplete="list" autocomplete="off" placeholder="Ask in your own words" enterkeyhint="search">
+  <button class="go" type="button" id="go">Search</button>
+ </div>
+ <div class="pop" id="pop" role="listbox" aria-label="Matching questions"></div>
+</div>
+
+<main id="main" tabindex="-1"><div id="view"></div></main>
+
+<footer>
+ <div class="wrap">
+  <span><a class="logo" href="#/" data-link>attain</a></span>
+  <span><a href="https://attainapp.notion.site/Privacy-policy-d350034ee8a24ba28f9fe9bf26711303" target="_blank" rel="noopener">Privacy</a> · <a href="https://attainapp.notion.site/Terms-and-conditions-be906f9ec94d4456a357821a90c622c9" target="_blank" rel="noopener">Terms</a> · <a href="mailto:hello@attain.app">hello@attain.app</a></span>
+  <span style="flex-basis:100%;font-size:13px">FAQ prototype developed by a student team.</span>
+ </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const POLICY_URL='https://attainapp.notion.site/Privacy-policy-d350034ee8a24ba28f9fe9bf26711303';
+const TERMS_URL='https://attainapp.notion.site/Terms-and-conditions-be906f9ec94d4456a357821a90c622c9';
+const CFPB_URL='https://www.consumerfinance.gov/ask-cfpb/how-can-i-figure-out-if-i-can-afford-to-buy-a-home-and-take-out-a-mortgage-en-118/';
+const SUPPORT='support@attain.app',HELLO='hello@attain.app',DOWNLOAD='https://www.attain.app/download/';
+
+/* ⟦ ⟧ marks copy Attain must confirm before launch. It renders highlighted in prototype mode. */
+
+const TOPICS={
+ atty:{name:'Meet Atty',title:'Meet Atty',eyebrow:'How Atty works',lede:'What Atty does for you, how Attain is paid, and how to reach a person whenever you want one.',door:'What Atty does, what it costs, and how to reach a person',
+  groups:[['basics','The basics'],['money','Cost and cash back']]},
+ privacy:{name:'Your data',title:'Your data',eyebrow:'Privacy and security',lede:'What we collect, who else receives it, how we protect it, and what you can change at any time.',door:'What we collect, who sees it, and the choices you have',
+  groups:[['uses','What we collect'],['sees','Who sees it'],['protect','How we protect it'],['choices','Your choices']]},
+ governance:{name:'Who’s in charge',title:'Who’s in charge',eyebrow:'AI and human oversight',lede:'Where Atty works on her own, where a person checks the work, and how to know how far to trust a number.',door:'When Atty acts on her own, and when a person steps in',
+  groups:[['role','Atty and your advisor'],['numbers','Trusting the numbers'],['accountable','Accountability']]}
+};
+
+const QA=[
+/* ================= MEET ATTY ================= */
+{id:'atty-role',topic:'atty',group:'basics',orig:true,
+ q:'Is Atty really doing the work, or is it a chatbot?',
+ short:'Atty is a full AI advisor, not a scripted chatbot. She reads your financial picture, shops lenders, builds your pre-approval file and coordinates your home search. When something needs a human touch, a salaried expert steps in through the same app.',
+ body:`<p>Atty doesn’t just answer questions, she takes actions on your behalf. That’s why we’re specific about two things:</p>
+<ul><li><b>What she uses.</b> See <a href="#/q/what-collected" data-link>what information we collect</a>.</li>
+<li><b>What a person checks.</b> See <a href="#/q/who-does-what" data-link>what Atty does on her own</a>.</li></ul>`,
+ src:['attain.app','https://www.attain.app/'],
+ ask:'Which steps did Atty complete on her own, and which did an advisor review?',
+ alt:['am i chatting with a bot','is atty a bot','is atty a real person','is this just ai','what does atty actually do','is atty human','am i talking to a robot','what is atty','how does atty work','is atty artificial intelligence','who is atty'],
+ keys:'atty chatbot bot robot advisor ai assistant role work automated',rel:['who-does-what','talk-human','ai-provider']},
+
+{id:'talk-human',topic:'atty',group:'basics',orig:true,
+ q:'What happens when I need a human?',
+ short:'A salaried mortgage or real estate advisor joins your conversation directly in the app. Same team, same thread: no hand-offs, no starting over. You can ask for a person at any step.',
+ body:`<p>To bring in your advisor, ask Atty for a person at any point. For example, type <b>“I’d like to talk to my advisor.”</b> ⟦Advisors usually reply within [X business hours], Monday to Friday.⟧</p>
+<p>Prefer a call? ⟦You can book a phone or video call with your advisor from the app.⟧ For anything outside the app, email <a href="mailto:${HELLO}">${HELLO}</a>.</p>`,
+ src:['attain.app FAQ','https://www.attain.app/#faq'],
+ ask:'Can we go through this together before I decide?',
+ alt:['i need to speak with a person','get a human on the line','can i talk to a real person','how do i reach an advisor','i want to speak to someone','is there a human i can call','how do i contact support','can i get help from an expert','talk to agent','speak with a loan officer','can a person help me','how fast does an advisor reply'],
+ keys:'human person real people talk speak someone expert advisor agent help support contact call phone',rel:['when-person','who-does-what','something-wrong']},
+
+{id:'ai-provider',topic:'atty',group:'basics',
+ q:'What AI powers Atty?',
+ short:'⟦Atty is built on [AI provider]’s large language model, combined with Attain’s own tools for checking finances, loan programs and listings.⟧',
+ body:`<p>⟦[AI provider] processes your messages so Atty can respond. Under our agreement, it can’t use your information to train its own models.⟧</p>
+<p>See <a href="#/q/training" data-link>Is my information used to train AI?</a></p>`,
+ src:['Privacy Policy, section 6',POLICY_URL],
+ ask:'Which company’s AI is processing my conversation?',
+ alt:['which ai model does atty use','is atty chatgpt','what technology is behind atty','who makes the ai','is it openai','what llm do you use','is atty built on gpt'],
+ keys:'ai provider model llm openai chatgpt gpt technology built powered company',rel:['training','atty-role','who-sees']},
+
+{id:'how-free',topic:'atty',group:'money',orig:true,
+ q:'How is this free, and how do you make money?',
+ short:'It’s free to see where you stand and get coached by Atty. Attain earns a fee only when you close on a home through the platform.',
+ body:`<p>Because our advisors are salaried, you get cash back instead of paying hidden commissions. ⟦Our fee comes from [a share of the lender’s and agent’s compensation on your purchase], and the exact amount is shown in the app before you commit.⟧</p>
+<p>Earning a fee only when you close is also why we protect your advisor’s ability to tell you to wait. See <a href="#/q/incentives" data-link>Will anyone tell me to wait?</a></p>`,
+ src:['attain.app FAQ','https://www.attain.app/#faq'],
+ ask:'How much does Attain earn if I buy this home, and who pays it?',
+ alt:['is attain really free','what does it cost','are there hidden fees','who pays you','how does attain get paid','do i have to pay anything','what is the catch','what is your business model','how much does attain charge'],
+ keys:'free cost price pay paid money earn fee fees charge business model commission catch',rel:['cash-back','incentives','lenders']},
+
+{id:'cash-back',topic:'atty',group:'money',orig:true,
+ q:'How much cash back will I get?',
+ short:'You can receive up to $10,000 in Attain Cash Back after closing. The exact amount depends on your home price and location, and you can see your estimate in the app.',
+ body:`<p>⟦Cash back is paid [by check within X days of closing]. To qualify, [conditions, for example closing with an Attain mortgage and real estate advisor].⟧</p>
+<p>Budget with the estimate in the app rather than the maximum, and ask your advisor to confirm it before you make an offer.</p>`,
+ src:['attain.app FAQ','https://www.attain.app/#faq'],
+ ask:'What’s my cash-back estimate for this home, and what conditions apply?',
+ alt:['how does the 10000 rebate work','when do i get my cash back','do i qualify for cash back','how is cash back paid','is the money guaranteed','how much money back','down payment boost'],
+ keys:'10k cash back cashback rebate 10000 check money closing reward boost refund',rel:['how-free','incentives','buying-power']},
+
+/* ================= YOUR DATA ================= */
+{id:'what-collected',topic:'privacy',group:'uses',
+ q:'What information do you collect about me?',
+ short:'Contact and identity details (including your Social Security or taxpayer ID number), financial details like balances, income and transactions, your credit report and scores, and device, location and usage information.',
+ body:`<ul><li><b>What you give us:</b> name, email, phone, postcode, country, SSN or taxpayer ID, school enrolment and graduation year, and financial details such as account balances, income and transaction history.</li>
+<li><b>What we collect automatically:</b> device identifiers, operating system, location, browser type and how you use our site and app.</li>
+<li><b>What we receive from others:</b> your credit report and scores, which we use to verify your identity, show you your credit and send alerts. We also receive information from our payment, analytics and security providers.</li></ul>`,
+ src:['Privacy Policy, section 1',POLICY_URL],
+ ask:'Which of my details are you using for this step?',
+ alt:['what data do you have on me','what personal info do you store','what do you know about me','what details do i need to give','do you collect my social security number','do you track my location','what kind of information do you gather','what do you keep about me'],
+ keys:'privacy collect collected gather store information data personal ssn income balance transaction credit score report location device know',rel:['why-financial','who-sees','bank-login']},
+
+{id:'why-financial',topic:'privacy',group:'uses',
+ q:'Why does Atty need my financial details?',
+ short:'To tell you where you stand, find mortgage programs that fit, and build your pre-approval. We ask only for what each step needs, and we tell you why when we ask.',
+ body:`<p>Atty looks at your credit, savings and debt to show you what’s ready and what needs work. Your income is verified through Plaid, connected to your payroll.</p>
+<p>⟦Optional details are clearly marked in the app. If you skip one, Atty tells you what she can’t do without it.⟧</p>`,
+ src:['attain.app','https://www.attain.app/'],
+ ask:'What would change if I didn’t share this detail?',
+ alt:['why do you need my bank info','why are you asking for my income','do i have to share everything','is it necessary to connect my accounts','can i use attain without sharing my finances','why do you want my credit','what is required and what is optional'],
+ keys:'why need financial details income savings debt credit purpose reason necessary required optional minimize',rel:['what-collected','bank-login','disconnect']},
+
+{id:'bank-login',topic:'privacy',group:'uses',
+ q:'Do you see my bank login?',
+ short:'No. You connect your bank through Plaid, which encrypts your bank information before sharing it with us. Attain never receives your bank username or password.',
+ body:`<p>Plaid is a financial-connection service used by many banking and budgeting apps. It shares information such as balances with us, never your credentials. Plaid handles your information under <a href="https://plaid.com/legal/#end-user-privacy-policy" target="_blank" rel="noopener">its own privacy policy</a>.</p>
+<p>You can disconnect at any time. See <a href="#/q/disconnect" data-link>how to disconnect your bank</a>.</p>`,
+ src:['Privacy Policy, section 6',POLICY_URL],
+ ask:'What exactly can the bank connection read?',
+ alt:['is it safe to connect my bank','do you store my bank password','what is plaid','can you access my bank account','can you move money from my account','do you know my online banking password','how does linking my bank work'],
+ keys:'bank login password plaid connect account link username credentials payroll banking',rel:['disconnect','protected','who-sees']},
+
+{id:'partner',topic:'privacy',group:'uses',
+ q:'Can I add my partner’s information?',
+ short:'Yes, with their permission. If you share someone else’s details, you confirm they’ve agreed and know how we’ll use them. The easiest way is for your partner to join for free and connect their own accounts.',
+ body:`<p>Our Privacy Policy calls this third-party data. Before you add a partner’s income or accounts, make sure they’re comfortable with it. ⟦Your partner can view, correct or delete their information from their own account.⟧</p>`,
+ src:['Privacy Policy, section 1.1',POLICY_URL],
+ ask:'What can my partner see about my finances?',
+ alt:['can my spouse use attain with me','buying with my husband','buying with my wife','can we apply together','co-buyer information','joint application','adding someone else','my girlfriend or boyfriend finances'],
+ keys:'partner spouse husband wife co-buyer joint together someone else family boyfriend girlfriend',rel:['what-collected','delete','who-sees']},
+
+{id:'who-sees',topic:'privacy',group:'sees',widget:'flow',
+ q:'Who else can see my information?',
+ short:'Only the service providers that help us run Attain (for example Plaid, Intercom, and analytics and advertising tools), authorities when the law requires it, a buyer of the company if Attain is ever sold, and anyone you approve.',
+ body:`<p>Each provider receives only what it needs for its job. Choose a company to see what it receives and why:</p>`,
+ after:`<p>Your mortgage and real estate advisors at Attain can also see the information you share so they can help you.</p>`,
+ src:['Privacy Policy, sections 4 and 6',POLICY_URL],
+ ask:'Who has seen my financial information so far?',
+ alt:['who receives my data','who gets my financial records','do lenders get my details','do you share my data','who do you give my information to','is my data passed to other companies','do third parties get my info','who has access to my information','which companies get my data','do you disclose my information','do you give my details to lenders','will the government see my data'],
+ keys:'privacy receive who see share shared sharing third party parties companies vendors providers partners disclose access give',rel:['sell','vetting','recorded']},
+
+{id:'sell',topic:'privacy',group:'sees',
+ q:'Do you sell my data?',
+ short:'No. We don’t sell your personal information. We never share your phone number for marketing, and we never use your credit information to market other companies’ products.',
+ body:`<p>Like many websites, our website uses advertising tools from Meta, Reddit and TikTok to reach people who might want Attain. These tools can see activity on our website and on other sites. ⟦They don’t receive anything from inside the app, such as your finances or conversations with Atty.⟧</p>
+<p>You can limit this in your browser and in each platform’s ad settings. See <a href="#/q/marketing" data-link>how to stop marketing and tracking</a>.</p>`,
+ src:['Privacy Policy, sections 3, 4 and 6',POLICY_URL],
+ ask:'Do any advertising partners receive information from the app?',
+ alt:['will my information be sold','do you make money from my data','are you selling my info to advertisers','do you sell to lenders','will i get spam because of you','is my data used for ads','do you sell leads'],
+ keys:'sell sold sale selling monetize advertising ads advertisers pixel facebook meta tiktok reddit marketing spam leads',rel:['who-sees','marketing','recorded']},
+
+{id:'vetting',topic:'privacy',group:'sees',
+ q:'How do you choose the companies you share data with?',
+ short:'We work with established providers and share only what each needs. ⟦Any provider that handles your financial information must pass a security review and is contractually barred from using it for its own purposes.⟧',
+ body:`<p>Each provider handles your information under its own privacy policy. Website analytics tools such as Google Analytics may use data for their own purposes, which is why ⟦we never send them your financial information.⟧</p>
+<p>⟦We’ll update this page when we add a provider that receives financial information.⟧</p>`,
+ src:['Privacy Policy, section 6',POLICY_URL],
+ ask:'Do any providers that receive my financial data use it for their own purposes?',
+ alt:['are these companies trustworthy','are your partners reputable','can i trust the third parties','how do you vet vendors','are the companies safe','what rules do your partners follow'],
+ keys:'reputable trust trustworthy vet vetted vetting choose select vendors providers standards contracts safe partners',rel:['who-sees','protected','sell']},
+
+{id:'recorded',topic:'privacy',group:'sees',
+ q:'Is my activity on Attain recorded?',
+ short:'We may use Hotjar, a session replay tool, to see how people move through our service so we can fix confusing parts. ⟦Screens that show your financial information are masked and never recorded.⟧',
+ body:`<p>Session replay records clicks, scrolling and page movement. It helps us spot where people get stuck. ⟦Text you type into financial fields is hidden from these recordings.⟧</p>`,
+ src:['Privacy Policy, section 6',POLICY_URL],
+ ask:'Are any of my screens being recorded?',
+ alt:['are you watching my screen','do you record my clicks','is my session tracked','do you spy on what i do','are you monitoring me','screen recording','do you track how i use the app'],
+ keys:'record recorded recording session replay hotjar screen watch tracking monitor spy clicks',rel:['marketing','sell','who-sees']},
+
+{id:'training',topic:'privacy',group:'sees',
+ q:'Is my information used to train AI?',
+ short:'⟦No. Your conversations with Atty and your financial details aren’t used to train AI models, by Attain or by our AI provider.⟧',
+ body:`<p>Answering your question and training an AI model are different uses of your information. We use your information to give you advice. ⟦We may use anonymous, aggregated patterns that can’t identify you to improve Atty’s accuracy.⟧</p>
+<p>See <a href="#/q/ai-provider" data-link>What AI powers Atty?</a></p>`,
+ src:['Privacy Policy, section 3',POLICY_URL],
+ ask:'Is anything from my account used to improve the AI?',
+ alt:['does atty learn from my data','will my chats be used to improve the model','does the ai remember my conversations','is my data fed into chatgpt','do you use my info to teach the ai','machine learning on my data','is my data used for research'],
+ keys:'train training model models ai llm learn learning machine chat conversations improve research teach remember',rel:['ai-provider','who-sees','protected']},
+
+{id:'protected',topic:'privacy',group:'protect',
+ q:'How do you protect my financial information?',
+ short:'We use bank-level encryption and physical, electronic and procedural safeguards to protect your information from loss, theft and unauthorized access.',
+ body:`<ul><li><b>Encryption:</b> ⟦your data is encrypted in transit and at rest.⟧</li>
+<li><b>Access:</b> ⟦only staff who need your information to help you can see it, and access is logged.⟧</li>
+<li><b>Testing:</b> ⟦independent security reviews [SOC 2 / penetration testing] every [year].⟧</li>
+<li><b>Your password:</b> no one at Attain knows it, and we’ll never ask for it by phone or email.</li></ul>`,
+ src:['Privacy Policy, section 2',POLICY_URL],
+ ask:'Who at Attain can see my financial information?',
+ alt:['is my data safe','is attain secure','how secure is the app','is my information encrypted','can your employees see my data','what security do you use','is it safe to use attain','how do you keep my info safe'],
+ keys:'privacy protect protected protection secure security safe safety safeguard encryption encrypted encrypt audit soc employees staff',rel:['breach','scraping','bank-login']},
+
+{id:'breach',topic:'privacy',group:'protect',
+ q:'What happens if there’s a data breach?',
+ short:'⟦We’ll notify you within [72 hours] of confirming that your information was affected, explain what happened, and offer support such as free credit monitoring.⟧ If you think your account is at risk, email support@attain.app right away.',
+ body:`<p>⟦Our response plan covers investigating and containing the issue, notifying affected customers and regulators as the law requires, and helping you protect your accounts.⟧</p>
+<p>We’ll never ask for your password by phone or email. Treat any message that does as suspicious.</p>`,
+ src:['Privacy Policy, sections 2 and 10',POLICY_URL],
+ ask:'Has my information ever been part of a security incident?',
+ alt:['what if you get hacked','what if my data is leaked','will you tell me if my info is stolen','what if someone steals my information','data leak','what happens if hackers get in','my account was compromised','i think someone accessed my account'],
+ keys:'identity theft breach leak leaked hack hacked hackers stolen steal compromised exposed incident notify notification',rel:['protected','scraping','delete']},
+
+{id:'scraping',topic:'privacy',group:'protect',
+ q:'Can someone scrape my data from Attain?',
+ short:'Scraping is when automated tools quietly collect information from a website or app. ⟦We use bot detection, rate limits and monitoring for unusual access to stop it.⟧',
+ body:`<p>Your financial details are only visible inside your signed-in account, not on public pages. ⟦We monitor for automated access and block suspicious activity.⟧</p>`,
+ src:['Privacy Policy, section 3',POLICY_URL],
+ ask:'How do you detect bots or unusual access to accounts?',
+ alt:['can bots collect my info','can people harvest my data','is my data visible publicly','can someone copy my information automatically','automated attacks','crawlers'],
+ keys:'scrape scraping scraped bot bots crawler crawlers automated collect harvest public visible',rel:['protected','breach','who-sees']},
+
+{id:'retention',topic:'privacy',group:'protect',
+ q:'How long do you keep my information?',
+ short:'Only as long as we need it to help you and to meet legal requirements. When we no longer need it, we delete it or make it anonymous.',
+ body:`<p>⟦After your purchase closes, we keep your financial details for [X years] because mortgage regulations require it, then delete them.⟧ We may also delete information after a long period of inactivity.</p>`,
+ src:['Privacy Policy, section 5',POLICY_URL],
+ ask:'When will my financial details be deleted?',
+ alt:['do you keep my data forever','what happens to my data after i buy','how long is my information stored','when do you delete my info','data retention','what if i stop using attain'],
+ keys:'retain retention keep kept store stored storage long forever period inactive after',rel:['delete','access','protected']},
+
+{id:'access',topic:'privacy',group:'choices',
+ q:'Can I see everything you have about me?',
+ short:'Yes. ⟦Go to Settings → Your data to view what we hold.⟧ You can also email support@attain.app for a full copy.',
+ body:`<p>⟦Your data page shows connected accounts, the details Atty uses, and who they’ve been shared with.⟧</p>`,
+ src:['Privacy Policy, sections 8 and 10',POLICY_URL],
+ ask:'Can you send me a copy of my information?',
+ alt:['can i download my data','request a copy of my information','what do you have on file','export my data','show me my data','access request'],
+ keys:'see view access copy download export everything have file request show',rel:['delete','retention','what-collected']},
+
+{id:'delete',topic:'privacy',group:'choices',
+ q:'Can I correct or delete my information?',
+ short:'Yes. ⟦You can correct details in the app.⟧ To delete your account, email support@attain.app. We’ll verify your identity first, and we may keep some records where the law requires it.',
+ body:`<p>Closing your account removes your access to it. Some information may stay on our systems where we’re legally or contractually required to keep it. ⟦We’ll tell you what we keep and for how long.⟧</p>
+<p>California residents can also ask about how we share information for direct marketing.</p>`,
+ src:['Privacy Policy, sections 8.1 and 8.4',POLICY_URL],
+ ask:'What will you still keep after I close my account?',
+ alt:['my income is wrong','my details are incorrect','i want my account gone','how do i delete my account','remove my information','erase my data','close my account','fix wrong information','update my details','my info is wrong','right to be forgotten','cancel attain'],
+ keys:'delete deletion remove erase close account correct correction update change fix wrong rights ccpa california cancel forget',rel:['retention','access','disconnect']},
+
+{id:'disconnect',topic:'privacy',group:'choices',
+ q:'How do I disconnect my bank?',
+ short:'⟦In the app, go to Settings → Connected accounts and tap Disconnect.⟧ You can also manage every Plaid connection at my.plaid.com.',
+ body:`<p>Once you disconnect, Atty stops receiving new information from that account. ⟦Information we already received stays in your account until you delete it.⟧</p>`,
+ src:['Privacy Policy, section 6',POLICY_URL],
+ ask:'What happens to the data you already have once I disconnect?',
+ alt:['unlink my bank account','remove bank connection','stop attain accessing my account','revoke plaid access','turn off account access','stop sharing my bank'],
+ keys:'disconnect unlink revoke remove bank plaid connection stop access turn off',rel:['bank-login','delete','why-financial']},
+
+{id:'marketing',topic:'privacy',group:'choices',
+ q:'How do I stop marketing emails, texts and tracking?',
+ short:'Unsubscribe from any email, reply STOP to any text, turn off push notifications in your phone settings, and block cookies in your browser.',
+ body:`<ul><li><b>Email:</b> click “unsubscribe,” or email <a href="mailto:${SUPPORT}">${SUPPORT}</a>.</li>
+<li><b>Texts:</b> reply STOP. Reply HELP for help.</li>
+<li><b>Push notifications:</b> turn them off in your device settings.</li>
+<li><b>Cookies and ad tracking:</b> use your browser settings and each platform’s ad settings.</li></ul>
+<p>You’ll still get important messages about your account and your purchase.</p>`,
+ src:['Privacy Policy, sections 8.2 and 8.3',POLICY_URL],
+ ask:'Which messages can I turn off without missing something important?',
+ alt:['stop emails','too many texts','unsubscribe','turn off notifications','opt out of marketing','block cookies','stop ads following me'],
+ keys:'marketing email emails text texts sms unsubscribe stop opt out notifications push spam cookie cookies tracking ads',rel:['sell','recorded','delete']},
+
+/* ================= WHO'S IN CHARGE ================= */
+{id:'who-does-what',topic:'governance',group:'role',widget:'journey',
+ q:'What does Atty do on her own, and what does a person check?',
+ short:'Atty handles the early groundwork: your assessment, pre-approval file and home search. People lead at tours, offers and closing, and an advisor is one message away at every step.',
+ body:`<p>Choose a step to see who does what:</p>`,
+ src:['attain.app','https://www.attain.app/'],
+ ask:'Has a person reviewed this, or is it still Atty’s estimate?',
+ alt:['is everything automated','is it all ai','is a human checking the ai','does anyone review atty','who checks the work','is the pre-approval reviewed by a person','does ai make the decisions','how much is automated','human oversight','is there human in the loop'],
+ keys:'alone own automatic autonomous check checked review reviewed human oversight steps process pre-approval offer closing decide decisions automated',rel:['talk-human','labels','when-person']},
+
+{id:'when-person',topic:'governance',group:'role',
+ q:'When should I ask for a person?',
+ short:'Before anything that’s hard to undo, like settling on a budget, choosing a loan or making an offer, and any time an answer doesn’t match what you told Atty.',
+ body:`<ul><li><b>You’re about to commit</b> to a price range, a loan program or an offer.</li>
+<li><b>Something doesn’t add up</b>, like a number that conflicts with what you shared.</li>
+<li><b>Your situation is unusual</b>, for example irregular income, a recent job change, a co-buyer or an assistance program.</li></ul>
+<p>Your advisor is salaried, so a conversation never costs you anything.</p>`,
+ src:['CFPB, Chatbots in consumer finance','https://www.consumerfinance.gov/data-research/research-reports/chatbots-in-consumer-finance/'],
+ ask:'Before I commit, can you walk me through how Atty got this?',
+ alt:['should i trust atty or an advisor','when do i need an expert','is atty enough','when is ai not enough','do i need a loan officer','big decisions'],
+ keys:'when should ask person human help escalate commit offer budget important decision expert enough',rel:['talk-human','something-wrong','buying-power']},
+
+{id:'labels',topic:'governance',group:'role',
+ q:'How do I know what’s from Atty and what a person reviewed?',
+ short:'⟦Everything from Atty is labelled “Atty”. When an advisor reviews something, you’ll see “Reviewed by” with their name and what they checked.⟧',
+ body:`<p>For example, offers show “Reviewed by” and your real estate advisor’s name. ⟦Estimates Atty hasn’t had reviewed say “Atty’s estimate.”⟧</p>`,
+ src:['attain.app','https://www.attain.app/'],
+ ask:'What exactly did you check on this?',
+ alt:['is this written by ai','was this checked by a human','what does reviewed by mean','how can i tell ai from human','who wrote this message','label ai'],
+ keys:'label labels labelled ai written generated reviewed review badge verified human check tell',rel:['who-does-what','advisor-review','confidence']},
+
+{id:'buying-power',topic:'governance',group:'numbers',widget:'costs',
+ q:'Is my buying power the same as what I can afford?',
+ short:'Not always. Buying power is an estimate of what a lender might lend you. What you can comfortably afford also depends on property taxes, insurance, upkeep and your other goals.',
+ body:`<p>Qualifying for a loan amount doesn’t mean the monthly payment will feel comfortable alongside everything else in your life. Try adding the costs a principal-and-interest figure leaves out:</p>`,
+ after:`<p>Ask Atty or your advisor to show your number with these costs included.</p>`,
+ src:['CFPB, Can I afford to buy a home?',CFPB_URL],
+ ask:'Can you show my monthly cost with taxes, insurance and upkeep included?',
+ alt:['how much house can i afford','is the pre-approval amount my budget','can i really afford this','what does buying power mean','how much should i spend','monthly payment','is the estimate realistic','what will i actually pay each month'],
+ keys:'buying power afford affordability budget borrow borrowing capacity estimate monthly payment cost costs mortgage spend realistic',rel:['confidence','when-person','cash-back']},
+
+{id:'confidence',topic:'governance',group:'numbers',
+ q:'How sure is Atty about her estimates?',
+ short:'Atty’s numbers are estimates based on what she knows today. ⟦She shows the main assumptions behind each estimate, such as your income, rates and taxes, so you can see what would change it.⟧',
+ body:`<p>Precise-looking numbers from software can feel more certain than they are. The goal isn’t to trust Atty more or less, but to understand what each number rests on.</p>
+<p>If your income, debts or plans change, tell Atty so she can update your estimate.</p>`,
+ src:['NIST AI Risk Management Framework','https://doi.org/10.6028/NIST.AI.600-1'],
+ ask:'What assumptions is this estimate based on?',
+ alt:['is atty always right','how accurate is atty','can i trust the numbers','does atty make mistakes','is the ai reliable','how confident is the ai','what if rates change'],
+ keys:'sure unsure uncertain confidence confident accurate accuracy reliable trust assumptions right numbers',rel:['buying-power','something-wrong','labels']},
+
+{id:'something-wrong',topic:'governance',group:'numbers',
+ q:'What if Atty gets something wrong?',
+ short:'Tell Atty or ask for your advisor right away. Don’t act on the answer until it’s been checked. ⟦You can also tap “Report a problem” on any message.⟧',
+ body:`<p>Most issues come from outdated or misread information, so check what Atty used first. ⟦Every report is reviewed by our team, and corrections are confirmed back to you.⟧</p>`,
+ src:['attain.app','https://www.attain.app/'],
+ ask:'Can you review this answer and the information it used?',
+ alt:['atty made a mistake','the numbers are wrong','incorrect information','atty gave me bad advice','the ai is wrong','report an error','i disagree with atty'],
+ keys:'wrong mistake mistakes error errors incorrect inaccurate bad advice report dispute disagree fix',rel:['accountable','talk-human','confidence']},
+
+{id:'advisor-review',topic:'governance',group:'accountable',
+ q:'Do advisors check Atty’s work, or just approve it?',
+ short:'Our advisors are trained to review Atty’s work independently, not just sign off. ⟦They have the time and the authority to change or overrule her recommendations.⟧',
+ body:`<p>⟦Advisors review [pre-approvals, offers and closing documents] before they go out. They’re measured on customer outcomes, not on how quickly they approve.⟧</p>`,
+ src:['attain.app','https://www.attain.app/'],
+ ask:'Did you agree with Atty’s recommendation here?',
+ alt:['do advisors just rubber stamp','do humans really review','are advisors qualified','can my advisor overrule atty','are the advisors licensed','do advisors trust the ai too much'],
+ keys:'advisor advisors review independent rubber stamp approve approval check qualified licensed trained overrule override',rel:['accountable','labels','who-does-what']},
+
+{id:'accountable',topic:'governance',group:'accountable',
+ q:'Who is responsible for Atty’s recommendations?',
+ short:'Attain is. Atty is our product, and we stand behind her guidance. ⟦If your advisor disagrees with Atty, your advisor’s recommendation is what you see.⟧',
+ body:`<p>⟦Our [Head of Advice] oversees how Atty is built and checked. Every reported issue is tracked until it’s fixed.⟧</p>
+<p>If you’re unhappy with advice you received, email <a href="mailto:${HELLO}">${HELLO}</a>.</p>`,
+ src:['Terms and conditions',TERMS_URL],
+ ask:'If you and Atty disagree, whose recommendation should I follow?',
+ alt:['who is liable if atty is wrong','who takes responsibility','who is accountable for the ai','can i complain about advice','who do i blame','who oversees atty'],
+ keys:'responsible responsibility accountable accountability liable liability blame complain oversees governance',rel:['advisor-review','something-wrong','incentives']},
+
+{id:'incentives',topic:'governance',group:'accountable',
+ q:'Will anyone tell me to wait before buying?',
+ short:'Yes. Our advisors are salaried, so they aren’t paid more when you buy sooner or spend more. If waiting is better for you, they’ll say so.',
+ body:`<p>Attain earns its fee when you close, so we built the team so that advice doesn’t depend on it. ⟦If your advisor recommends waiting, Atty will help you plan for later rather than push you to buy now.⟧</p>`,
+ src:['attain.app FAQ','https://www.attain.app/#faq'],
+ ask:'Is now actually the right time for me to buy?',
+ alt:['will you pressure me to buy','are you incentivized to rush me','what if i am not ready','should i wait to buy','conflict of interest','do you earn more if i spend more','is the advice biased'],
+ keys:'wait delay sooner ready pressure rush incentive incentives conflict interest salaried commission biased',rel:['how-free','lenders','accountable']},
+
+{id:'lenders',topic:'governance',group:'accountable',
+ q:'How does Atty choose which lenders to show me?',
+ short:'Atty shops lenders across your market and never steers you toward the deal that pays us more. ⟦She ranks options by your total cost over [X years], and you can see every lender she compared.⟧',
+ body:`<p>⟦Tap “See all options” on any loan recommendation to see every lender and program Atty considered, and why some ranked lower.⟧</p>`,
+ src:['attain.app','https://www.attain.app/'],
+ ask:'Which lenders did you compare, and why is this one first?',
+ alt:['how do you pick a lender','are you getting the best rate','why this mortgage','which banks do you work with','do you favour certain lenders','compare loan options','is this the cheapest loan'],
+ keys:'lender lenders loan loans mortgage programs options choose pick rate rates banks compare favour cheapest best',rel:['incentives','how-free','buying-power']}
+];
+
+const FLOWS=[
+ {id:'plaid',name:'Plaid',what:'Bank & payroll connection',gets:'Your bank and payroll data, encrypted before it reaches us. We never see your bank login.',why:'To verify your income and read balances.'},
+ {id:'credit',name:'Credit bureaus',what:'Credit report & scores',gets:'We request your credit report and scores.',why:'To verify your identity, show your credit and send alerts.'},
+ {id:'ai',name:'⟦AI provider⟧',what:'Powers Atty',gets:'⟦Your messages to Atty, so she can respond.⟧',why:'⟦To generate Atty’s replies. It can’t use your data to train its models.⟧'},
+ {id:'intercom',name:'Intercom',what:'Messaging',gets:'Your sign-up date, email address and some other personal details.',why:'To send you emails and in-app messages.'},
+ {id:'analytics',name:'Google Analytics, Fathom',what:'Website analytics',gets:'How you browse our website: pages, traffic and device.',why:'To understand which pages help people.'},
+ {id:'hotjar',name:'Hotjar',what:'Session replay',gets:'How you move through our service. ⟦Financial screens are masked.⟧',why:'To find and fix confusing parts.'},
+ {id:'ads',name:'Meta, Reddit, TikTok',what:'Advertising',gets:'Activity on our website. ⟦Nothing from inside the app.⟧',why:'To reach people who might want Attain.'}
+];
+
+const JOURNEY=[
+ {name:'Where you stand',ai:90,atty:'Reads your credit, savings and debt, and tells you what’s ready and what to fix.',person:'⟦An advisor is available on request.⟧'},
+ {name:'Pre-approval',ai:85,atty:'Finds programs that fit, builds your file and delivers your letter in about two hours.',person:'⟦A licensed mortgage advisor reviews your file before the letter is issued.⟧'},
+ {name:'Finding homes',ai:85,atty:'Monitors listings that match your budget and taste.',person:'⟦An advisor is available on request.⟧'},
+ {name:'Touring',ai:50,atty:'Books and coordinates your tours.',person:'A local agent shows you the home.'},
+ {name:'Offer',ai:40,atty:'Drafts the offer with you.',person:'Your real estate advisor reviews it and helps negotiate.'},
+ {name:'Closing',ai:15,atty:'Keeps track of every step and document.',person:'Your mortgage and real estate advisors close it out together.'}
+];
+
+const SUGGESTED=['Do you sell my data?','Is my information used to train AI?','What happens when I need a human?','Is my buying power the same as what I can afford?'];
+
+/* concept groups: every word in a group matches every other */
+const CONCEPTS=[
+ 'share sharing shared receive receives give gives giving pass passed send sent disclose disclosure distribute provide hand third partie outside other others companies company vendor vendors provider providers',
+ 'see view look access visible read seen watch',
+ 'data info information detail details personal stuff',
+ 'income salary wage wages paycheck',
+ 'sell sold sale selling monetize profit',
+ 'safe safety secure security protect protected protection encrypt encrypted encryption',
+ 'breach leak leaked hack hacked hacker hackers stolen steal compromised exposed attack',
+ 'delete remove erase wipe forget cancel gone',
+ 'human person people someone somebody actual advisor expert agent officer specialist staff team real',
+ 'talk speak call contact chat reach message',
+ 'train training learn learning teach improve model models',
+ 'ai atty bot robot chatbot assistant algorithm automated machine',
+ 'afford affordable budget spend buying power borrow',
+ 'wrong mistake error incorrect inaccurate bad mess messed screwed glitch',
+ 'wait delay later pause ready',
+ 'lender lenders loan loans mortgage mortgages rate rates',
+ 'cost costs price fee fees charge pay paid money earn',
+ 'record recording recorded replay monitor tracking track spy',
+ 'keep kept store stored retain retention hold',
+ 'responsible accountable liable blame',
+ 'partner spouse husband wife boyfriend girlfriend fiance co-buyer',
+ 'review reviewed check checked verify verified approve oversee oversight',
+ 'sure certain confident accurate reliable trust',
+ 'disconnect unlink revoke',
+ 'email emails text texts sms notification notifications spam',
+ 'copy download export'
+];
+
+</script>
+<script>
+/* ===== Search engine: stemming + concepts + typo tolerance + BM25-style scoring ===== */
+const SE=(()=>{
+ const STOP=new Set('a an the is are am was were be been being i me my mine myself you your yours it its to of for on in and or can could would should will shall do does did doing how what when where which who whom this that these those with about at by from as if so just really please there here have has had get got any some all into than then them they their our we us also very much many there got gone through everything anything something thing things like want need'.split(' '));
+ const norm=s=>String(s).toLowerCase().replace(/⟦|⟧/g,'').replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').replace(/[’']/g,'').replace(/[^a-z0-9\s-]/g,' ');
+ function stem(w){
+  if(w.length<=3)return w;
+  if(w.endsWith('ies')&&w.length>4)w=w.slice(0,-3)+'y';
+  else if(w.endsWith('sses'))w=w.slice(0,-2);
+  else if(/[^su]s$/.test(w))w=w.slice(0,-1);
+  if(w.length>5&&w.endsWith('ing'))w=w.slice(0,-3);
+  else if(w.length>4&&w.endsWith('ed'))w=w.slice(0,-2);
+  if(w.length>5&&w.endsWith('ly'))w=w.slice(0,-2);
+  if(w.length>4&&w.endsWith('e'))w=w.slice(0,-1);
+  if(/(.)\1$/.test(w)&&w.length>4&&!/(ss|ll)$/.test(w))w=w.slice(0,-1);
+  return w;
+ }
+ const toks=s=>norm(s).split(/[\s-]+/).filter(w=>w&&!STOP.has(w)).map(stem);
+ let DOCS=[],IDF={},VOCAB=[],CMAP={};
+ function build(qa,concepts){
+  CMAP={};
+  concepts.forEach((g,i)=>g.split(' ').map(stem).forEach(w=>{(CMAP[w]=CMAP[w]||new Set()).add(i);}));
+  const CMEM=concepts.map(g=>[...new Set(g.split(' ').map(stem))]);
+  DOCS=qa.map(x=>{
+   const tf={},phr=[];
+   const add=(text,wt)=>{const t=toks(text);t.forEach(w=>tf[w]=(tf[w]||0)+wt);phr.push(t);};
+   add(x.q,3);(x.alt||[]).forEach(a=>add(a,2.2));add(x.keys,2);add(x.short,1);add(x.body+' '+(x.after||''),.5);
+   return {x,tf,phr};
+  });
+  const df={};DOCS.forEach(d=>Object.keys(d.tf).forEach(w=>df[w]=(df[w]||0)+1));
+  const N=DOCS.length;IDF={};Object.keys(df).forEach(w=>IDF[w]=Math.log(1+(N-df[w]+.5)/(df[w]+.5)));
+  VOCAB=Object.keys(df);
+  SE.CMEM=CMEM;
+ }
+ function lev(a,b,max){
+  if(Math.abs(a.length-b.length)>max)return max+1;
+  let pp=null,prev=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){
+   const cur=[i];let best=i;
+   for(let j=1;j<=b.length;j++){
+    let v=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    if(pp&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,pp[j-2]+1);
+    cur[j]=v;if(v<best)best=v;
+   }
+   if(best>max)return max+1;pp=prev;prev=cur;
+  }
+  return prev[b.length];
+ }
+ function variants(t){
+  // returns [[term,weight],...]
+  const out=new Map();
+  if(IDF[t]!==undefined)out.set(t,1);
+  let base=[t];
+  if(IDF[t]===undefined&&!CMAP[t]&&t.length>=4){
+   const max=t.length>=7?2:1;let bestD=9,best=[];
+   for(const v of VOCAB){if(v.length<3)continue;const d=lev(t,v,max);if(d<=max){if(d<bestD){bestD=d;best=[v];}else if(d===bestD)best.push(v);}}
+   best.slice(0,3).forEach(v=>out.set(v,Math.max(out.get(v)||0,.8)));
+   base=base.concat(best.slice(0,3));
+  }
+  base.forEach(b=>(CMAP[b]||[]).forEach(ci=>SE.CMEM[ci].forEach(m=>{if(m!==b&&IDF[m]!==undefined&&!out.has(m))out.set(m,.5);})));
+  return [...out];
+ }
+ function search(query){
+  const q=toks(query);
+  if(!q.length)return [];
+  const vs=q.map(variants);
+  const res=DOCS.map(d=>{
+   let s=0,hit=0;
+   vs.forEach(list=>{
+    let best=0;
+    list.forEach(([w,wt])=>{const tf=d.tf[w];if(tf){const v=IDF[w]*(tf/(tf+1.5))*wt;if(v>best)best=v;}});
+    if(best>0)hit++;s+=best;
+   });
+   // phrase bonus: consecutive query terms adjacent in title or an alt
+   for(let i=0;i<q.length-1;i++){
+    if(d.phr.some(p=>{for(let j=0;j<p.length-1;j++)if(p[j]===q[i]&&p[j+1]===q[i+1])return true;return false;}))s+=1.2;
+   }
+   const cov=hit/q.length;
+   return {x:d.x,s:s*(.45+.55*cov),cov};
+  }).filter(r=>r.s>0.5).sort((a,b)=>b.s-a.s);
+  return res;
+ }
+ return {build,search,toks,stem};
+})();
+
+</script>
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tbc=s=>String(s).replace(/⟦/g,'<mark class="tbc">').replace(/⟧/g,'</mark>');
+const plain=s=>String(s).replace(/⟦|⟧/g,'');
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const byId=id=>QA.find(x=>x.id===id);
+const HERO='data:image/jpeg;base64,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';
+const ARROW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const QICO='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg>';
+const TICO='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>';
+const PICO='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>';
+SE.build(QA,CONCEPTS);
+
+/* ===== prototype toggle ===== */
+$('#proto-toggle').addEventListener('click',e=>{const on=document.body.classList.toggle('customer');e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent=on?'Show suggested copy':'Preview as a customer';});
+
+/* ===== search UI ===== */
+const search=$('#search'),input=$('#q'),pop=$('#pop');
+let options=[],active=-1;
+const topicName=id=>TOPICS[id].name;
+function hrefFor(o){return o.type==='q'?'#/q/'+o.id:o.type==='topic'?'#/'+o.id:'mailto:hello@attain.app?subject='+encodeURIComponent('A question about Atty')+'&body='+encodeURIComponent(o.id);}
+const qOpt=x=>({type:'q',id:x.id,html:`<span class="ico">${QICO}</span><span><span class="t">${esc(x.q)}</span><span class="meta">${topicName(x.topic)}</span></span>`});
+const tOpt=id=>({type:'topic',id,html:`<span class="ico">${TICO}</span><span><span class="t">${TOPICS[id].name}</span><span class="meta">${TOPICS[id].door}</span></span>`});
+function optsHTML(a,b){return options.slice(a,b).map((o,i)=>`<a class="opt${o.best?' best':''}" id="opt-${a+i}" role="option" aria-selected="false" href="${hrefFor(o)}" data-opt="${a+i}">${o.html}</a>`).join('');}
+function renderPop(){
+ const query=input.value.trim();let html='';options=[];
+ if(!query){
+  SUGGESTED.forEach(s=>{const r=SE.search(s)[0];if(r)options.push(qOpt(r.x));});
+  const n=options.length;Object.keys(TOPICS).forEach(id=>options.push(tOpt(id)));
+  html='<h4>Popular questions</h4>'+optsHTML(0,n)+'<h4>Browse a section</h4>'+optsHTML(n,options.length);
+ }else{
+  const res=SE.search(query);
+  const confident=res.length&&res[0].s>=1.4&&res[0].cov>=.5;
+  if(confident){
+   const b=res[0].x;
+   options.push({type:'q',id:b.id,best:true,html:`<span class="t">${esc(b.q)}</span><span class="ans">${tbc(esc(b.short))}</span><span class="hint"><span>${topicName(b.topic)}</span><span>Press Enter for the full answer</span></span>`});
+   html+='<h4>Best answer</h4>'+optsHTML(0,1);
+   const more=res.slice(1,5);
+   if(more.length){const s=options.length;more.forEach(r=>options.push(qOpt(r.x)));html+='<h4>Related questions</h4>'+optsHTML(s,options.length);}
+  }else if(res.length){
+   res.slice(0,5).forEach(r=>options.push(qOpt(r.x)));
+   html+='<h4>Closest matches</h4>'+optsHTML(0,options.length);
+   const s=options.length;options.push({type:'mail',id:query,html:`<span class="ico">${PICO}</span><span><span class="t">Not what you meant? Ask our team</span><span class="meta">Opens an email to hello@attain.app</span></span>`});
+   html+=optsHTML(s,options.length);
+  }else{
+   html+=`<div class="empty"><strong>We don’t have an answer for that yet.</strong><br>Try different words, browse a section, or ask our team.</div>`;
+   Object.keys(TOPICS).forEach(id=>options.push(tOpt(id)));
+   options.push({type:'mail',id:query,html:`<span class="ico">${PICO}</span><span><span class="t">Ask our team</span><span class="meta">Opens an email to hello@attain.app</span></span>`});
+   html+=optsHTML(0,options.length);
+  }
+ }
+ pop.innerHTML=html;
+ active=query&&options.length&&options[0].type!=='mail'?0:-1;
+ paintActive();
+}
+function paintActive(){
+ $$('.opt',pop).forEach((el,i)=>el.setAttribute('aria-selected',String(i===active)));
+ input.setAttribute('aria-activedescendant',active>=0?'opt-'+active:'');
+ if(active>=0)$('#opt-'+active)?.scrollIntoView({block:'nearest'});
+}
+function openPop(){renderPop();pop.classList.add('open');input.setAttribute('aria-expanded','true');}
+function closePop(){pop.classList.remove('open');input.setAttribute('aria-expanded','false');active=-1;}
+function choose(i,el){
+ const o=options[i];if(!o)return;
+ if(o.type==='mail'){location.href=hrefFor(o);return;}
+ closePop();input.value='';input.blur();
+ go(hrefFor(o).slice(1),{from:el?.querySelector('.t')});
+}
+function submitSearch(){
+ if(!pop.classList.contains('open'))renderPop();
+ if(active<0&&options.length&&options[0].type!=='mail')active=0;
+ if(active>=0)choose(active,$('#opt-'+active));
+}
+input.addEventListener('focus',openPop);
+input.addEventListener('input',openPop);
+input.addEventListener('keydown',e=>{
+ if(e.key==='ArrowDown'){e.preventDefault();if(!pop.classList.contains('open'))openPop();active=Math.min(options.length-1,active+1);paintActive();}
+ else if(e.key==='ArrowUp'){e.preventDefault();active=Math.max(0,active-1);paintActive();}
+ else if(e.key==='Escape'){closePop();input.blur();}
+ else if(e.key==='Enter'){e.preventDefault();submitSearch();}
+});
+$('#go').addEventListener('click',submitSearch);
+pop.addEventListener('mousedown',e=>e.preventDefault());
+pop.addEventListener('click',e=>{const a=e.target.closest('[data-opt]');if(!a||options[+a.dataset.opt]?.type==='mail')return;e.preventDefault();choose(+a.dataset.opt,a);});
+pop.addEventListener('mousemove',e=>{const a=e.target.closest('[data-opt]');if(a&&+a.dataset.opt!==active){active=+a.dataset.opt;paintActive();}});
+document.addEventListener('click',e=>{if(!search.contains(e.target))closePop();});
+document.addEventListener('keydown',e=>{if((e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName))||(e.key==='k'&&(e.metaKey||e.ctrlKey))){e.preventDefault();input.focus();}});
+
+/* ===== router + transitions ===== */
+let route=null,canHistory=true;
+function hist(m,url){if(!canHistory)return;try{history[m](null,'',url);}catch(e){canHistory=false;}}
+function parse(path){
+ const p=(path||'').replace(/^#?\/?/,'').split('/');
+ if(p[0]==='q'&&byId(p[1]))return {view:'answer',id:p[1],depth:2};
+ if(TOPICS[p[0]])return {view:'topic',id:p[0],depth:1,open:p[1]};
+ if(p[0]==='why')return {view:'why',depth:1};
+ return {view:'home',depth:0};
+}
+function go(path,opts={}){
+ path=path.replace(/^#?\/?/,'');
+ const next=parse(path);
+ if(route&&next.view===route.view&&next.id===route.id){window.scrollTo({top:0,behavior:reduced()?'auto':'smooth'});return;}
+ hist('pushState','#/'+path);
+ transition(next,{dir:next.depth>=(route?.depth??0)?'fwd':'back',from:opts.from});
+}
+function clearNames(){$$('[style*="view-transition-name"]').forEach(el=>el.style.viewTransitionName='');}
+function transition(next,{dir='fwd',from}={}){
+ const prev=route;
+ document.documentElement.dataset.dir=dir;
+ clearNames();
+ const vt=document.startViewTransition&&!reduced();
+ if(from&&vt)from.style.viewTransitionName='title';
+ const update=()=>{clearNames();render(next,prev);window.scrollTo(0,0);};
+ if(vt){document.startViewTransition(update).finished.finally(clearNames);}
+ else{update();const m=$('#main');m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter');}
+}
+function mountSearch(view){
+ const home=view==='home',slot=home?$('#home-slot'):$('#header-slot');
+ search.classList.toggle('big',home);search.classList.toggle('small',!home);
+ input.placeholder=home?(innerWidth<600?'Ask in your own words':'Ask in your own words, like “who sees my bank info?”'):'Search questions';
+ if(slot)slot.appendChild(search);
+ if(home)$('#header-slot').innerHTML='';
+}
+function render(next,prev,boot){
+ route=next;closePop();
+ const v=$('#view');
+ v.innerHTML=next.view==='home'?homeView():next.view==='topic'?topicView(next.id):next.view==='answer'?answerView(next.id):whyView();
+ mountSearch(next.view);
+ $$('[data-nav]').forEach(a=>{const on=(next.view==='topic'&&a.dataset.nav===next.id)||(next.view==='answer'&&a.dataset.nav===byId(next.id).topic)||(next.view==='why'&&a.dataset.nav==='why');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
+ document.title=(next.view==='answer'?plain(byId(next.id).q)+' · ':next.view==='topic'?TOPICS[next.id].name+' · ':next.view==='why'?'Why it matters · ':'')+'Attain FAQ';
+ if(document.startViewTransition&&!reduced()){
+  let target=$('[data-vt-title]',v);
+  if(prev&&next.depth<prev.depth){target=prev.view==='answer'?$(`[data-q="${prev.id}"] .t`,v):prev.view==='topic'?$(`[data-topic="${prev.id}"] h3`,v):null;}
+  if(target)target.style.viewTransitionName='title';
+ }
+ if(next.view==='topic'){
+  const w=$('.widget',v);if(w)({flow:initFlow,journey:initJourney})[w.dataset.widget](w);
+  if(next.open)setTimeout(()=>toggleRow(next.open,true),50);
+ }
+ if(next.view==='answer'){const w=$('.widget',v);if(w)initCosts(w);}
+ if(!boot)try{$('#main').focus({preventScroll:true});}catch(e){}
+}
+window.addEventListener('popstate',()=>{const next=parse(location.hash);transition(next,{dir:next.depth<(route?.depth??0)?'back':'fwd',from:$('[data-vt-title]')});});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[data-link]');
+ if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ e.preventDefault();
+ go(a.getAttribute('href'),{from:a.querySelector('.t, h3')});
+});
+
+/* ===== shared pieces ===== */
+const crumbs=items=>`<nav class="crumbs" aria-label="Breadcrumb">${items.map((it,i)=>i<items.length-1?`<a href="${it[1]}" data-link>${it[0]}</a><span aria-hidden="true">/</span>`:`<span aria-current="page">${it[0]}</span>`).join('')}</nav>`;
+function rowHTML(x){
+ return `<div class="row" id="r-${x.id}" data-row="${x.id}">
+ <button class="fbtn" type="button" aria-expanded="false" aria-controls="rp-${x.id}"><span class="fq">${esc(x.q)}</span><span class="ficon" aria-hidden="true"></span></button>
+ <div class="fpanel" id="rp-${x.id}" role="region"><div><div class="fans"><p>${tbc(esc(x.short))}</p><a class="more" href="#/q/${x.id}" data-link data-q="${x.id}"><span class="t">Read the full answer</span>${ARROW}</a></div></div></div>
+</div>`;
+}
+function toggleRow(id,force){
+ const r=document.getElementById('r-'+id);if(!r)return;
+ const open=force===undefined?!r.classList.contains('open'):force;
+ r.classList.toggle('open',open);$('.fbtn',r).setAttribute('aria-expanded',String(open));
+ if(force){r.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'center'});}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.fbtn');if(b)toggleRow(b.closest('.row').dataset.row);});
+const rlink=x=>`<a class="rlink" href="#/q/${x.id}" data-link data-q="${x.id}"><span class="t">${esc(x.q)}</span><span class="arr">${ARROW}</span></a>`;
+const contactBand=()=>`<section class="contact" aria-labelledby="ch"><div><h2 id="ch">Still have a question?</h2><p>Talk to a real person. Our advisors are salaried, so a conversation never costs you anything.</p></div>
+ <div class="ways"><a class="way" href="${DOWNLOAD}" target="_blank" rel="noopener"><b>In the app</b><span>Ask Atty to bring in your advisor</span></a><a class="way" href="mailto:${HELLO}"><b>Email us</b><span>${HELLO}</span></a><a class="way" href="mailto:${SUPPORT}"><b>Privacy requests</b><span>${SUPPORT}</span></a></div></section>`;
+
+/* ===== views ===== */
+function homeView(){
+ const most=['atty-role','how-free','cash-back','talk-human','sell','training'].map(byId);
+ return `<div class="view">
+ <div class="wrap"><section class="home">
+  <div>
+   <p class="eyebrow">FAQ</p>
+   <h1>Questions, answered.</h1>
+   <p class="sub">How Atty uses AI, what happens to your data, and when a person steps in. Ask in your own words.</p>
+   <div id="home-slot"></div>
+   <div class="chips" aria-label="Popular questions">${SUGGESTED.map(s=>`<button type="button" data-chip="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+  </div>
+  <figure class="art"><img src="${HERO}" alt=""></figure>
+ </section></div>
+ <div class="band"><div class="wrap sec">
+  <div class="sec-head"><div><p class="eyebrow">Browse</p><h2>Find answers by topic.</h2></div></div>
+  <div class="doors">${Object.entries(TOPICS).map(([id,t])=>`<a class="door" href="#/${id}" data-link data-topic="${id}"><span class="ey">${t.eyebrow}</span><h3>${t.name}</h3><p>${t.door}</p><span class="go-ico">${ARROW}</span></a>`).join('')}</div>
+ </div></div>
+ <div class="wrap sec"><div class="narrow">
+  <p class="eyebrow">Most asked</p><h2 style="font-size:clamp(30px,3.6vw,44px);margin-bottom:32px">The questions we hear most.</h2>
+  <div class="faq-list">${most.map(rowHTML).join('')}</div>
+ </div></div>
+ <div class="wrap">${contactBand()}</div>
+ </div>`;
+}
+function topicView(id){
+ const t=TOPICS[id];
+ const feature=id==='privacy'?`<section class="feature" aria-labelledby="fh"><h2 id="fh">Where your information goes</h2><p class="sub">These are the companies that help us run Attain. Choose one to see what it receives and why.</p><div class="widget" data-widget="flow"></div></section>`
+ :id==='governance'?`<section class="feature" aria-labelledby="fh"><h2 id="fh">Who does what, at every step</h2><p class="sub">Atty handles the groundwork, and people lead the big moments. Choose a step to see who does what.</p><div class="widget" data-widget="journey"></div></section>`:'';
+ return `<div class="view"><div class="wrap">
+ ${crumbs([['FAQ','#/'],[t.name]])}
+ <header class="thead"><div><p class="eyebrow">${t.eyebrow}</p><h1 data-vt-title>${t.title}</h1></div><p>${t.lede}</p></header>
+ ${feature}
+ <div class="narrow groups">${t.groups.map(([g,label])=>`<section class="group"><h2>${label}</h2><div class="faq-list">${QA.filter(x=>x.topic===id&&x.group===g).map(rowHTML).join('')}</div></section>`).join('')}</div>
+ ${contactBand()}
+ </div></div>`;
+}
+function answerView(id){
+ const x=byId(id),t=TOPICS[x.topic];
+ const list=QA.filter(y=>y.topic===x.topic),i=list.indexOf(x),prev=list[i-1],next=list[i+1];
+ const keys=Object.keys(TOPICS),nt=keys[(keys.indexOf(x.topic)+1)%keys.length];
+ return `<div class="view"><div class="wrap">
+ ${crumbs([['FAQ','#/'],[t.name,'#/'+x.topic],[x.q.length>48?x.q.slice(0,46)+'…':x.q]])}
+ <div class="answer">
+  <article>
+   <h1 data-vt-title>${esc(x.q)}</h1>
+   <p class="lead">${tbc(esc(x.short))}</p>
+   <div class="prose">${tbc(x.body)}</div>
+   ${x.widget==='costs'?'<div class="widget"></div>':''}
+   ${x.after?`<div class="prose">${tbc(x.after)}</div>`:''}
+   <p class="source">Learn more: <a href="${x.src[1]}" target="_blank" rel="noopener">${x.src[0]}</a></p>
+  </article>
+  <aside class="aside">
+   <section class="ask"><h2>Ask your advisor</h2><q>${esc(x.ask)}</q><button class="btn light" type="button" data-copy="${esc(x.ask)}">Copy question</button></section>
+   <section class="help"><h2>Talk to a person</h2><p>${x.topic==='privacy'?'For data requests or a security concern, our privacy team can help.':'Your advisor can join the conversation in the app at any time.'}</p><a class="btn line" href="mailto:${x.topic==='privacy'?SUPPORT:HELLO}?subject=${encodeURIComponent(plain(x.q))}">Email ${x.topic==='privacy'?SUPPORT:HELLO}</a></section>
+  </aside>
+ </div>
+ <section class="related"><h2>Related questions</h2><div class="rlist">${x.rel.map(byId).filter(Boolean).map(rlink).join('')}</div>
+  <nav class="pager" aria-label="More in ${t.name}">${prev?`<a href="#/q/${prev.id}" data-link><small>Previous in ${t.name}</small><b>${esc(prev.q)}</b></a>`:''}${next?`<a class="next" href="#/q/${next.id}" data-link><small>Next in ${t.name}</small><b>${esc(next.q)}</b></a>`:`<a class="next" href="#/${nt}" data-link><small>Next section</small><b>${TOPICS[nt].name}</b></a>`}</nav>
+ </section>
+ </div></div>`;
+}
+const CHECK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+function whyView(){
+ const commits=[
+  ['We don’t sell your personal information.','Not to lenders, not to advertisers. We never use your credit information to market other companies’ products.'],
+  ['Your bank login stays with you.','Accounts connect through Plaid. We never see your username or password.'],
+  ['A person is one message away.','Ask for your advisor at any step. Same thread, no hand-offs.'],
+  ['Our advice isn’t paid by commission.','Advisors are salaried, so they’re never paid more when you buy sooner or spend more.'],
+  ['⟦Estimates come with their assumptions.⟧','⟦Every number Atty gives you shows what it’s based on, so you can see what would change it.⟧'],
+  ['You stay in control.','Opt out of marketing, disconnect accounts, and ask us to delete your data at any time.']
+ ];
+ return `<div class="view"><div class="wrap">
+ ${crumbs([['FAQ','#/'],['Why it matters']])}
+ <header class="whyhero"><p class="eyebrow">Why it matters</p><h1 data-vt-title>A big decision deserves a clear view of who’s helping you.</h1>
+ <p>Atty works with some of the most personal information you have, and she acts on it. Here’s why we explain exactly how, and what that means for you.</p></header>
+ <section class="wsec"><h2>Your financial life is personal.</h2><div class="prose">
+  <p>To tell you where you stand, Atty needs details most people never share with an app: your income, balances, credit report and Social Security number.</p>
+  <p>You shouldn’t need to read a long legal policy to know what happens next. So we explain, in plain language, what we collect, who else receives it, how we protect it and what you can change.</p>
+  <p><a class="btn green" href="#/privacy" data-link>See how we handle your data</a></p></div></section>
+ <section class="wsec"><h2>AI should help you decide, not decide for you.</h2><div class="prose">
+  <p>Atty can build a pre-approval file in about two hours and watch every listing in your market. That speed is useful. But a precise-looking number can feel more certain than it is, and a home is too big a decision to hand over to software.</p>
+  <p>That’s why we show you which steps Atty handles, which ones a person reviews, and when it’s worth bringing in your advisor. The goal isn’t to make you trust AI more. It’s to help you trust it the right amount.</p>
+  <p><a class="btn green" href="#/governance" data-link>See who’s in charge</a></p></div></section>
+ </div>
+ <div class="band"><div class="wrap sec">
+  <div class="sec-head"><div><p class="eyebrow">Our commitments</p><h2>What you can count on.</h2></div></div>
+  <div class="commit">${commits.map(c=>`<div><span class="ck">${CHECK}</span><h3>${tbc(c[0])}</h3><p>${tbc(c[1])}</p></div>`).join('')}</div>
+ </div></div>
+ <div class="wrap"><section class="wsec" style="border-top:0"><h2>Getting the most from Atty.</h2>
+  <ul class="tips">${tbc(`
+   <li><b>Share what each step needs.</b><span>⟦Atty will tell you why she’s asking.⟧ If a request doesn’t make sense, ask before you share.</span></li>
+   <li><b>Look behind the number.</b><span>Ask what an estimate includes, like taxes, insurance and upkeep, before you treat it as your budget.</span></li>
+   <li><b>Bring in a person before you commit.</b><span>Settling on a budget, choosing a loan and making an offer are all good moments to talk to your advisor.</span></li>
+   <li><b>Speak up if something looks off.</b><span>Tell Atty or your advisor right away. ⟦We review every report.⟧</span></li>`)}
+  </ul></section>
+ ${contactBand()}
+ </div></div>`;
+}
+
+/* ===== widgets ===== */
+function initFlow(w){
+ w.dataset.sel='plaid';
+ w.innerHTML=`<div class="flow"><svg class="lines" aria-hidden="true"></svg>
+ <div class="you"><b>You</b><span>Identity, SSN, income, balances, transactions, credit, device and location</span></div>
+ <div class="dests" role="group" aria-label="Companies that receive information">${FLOWS.map((f,i)=>`<button type="button" class="dest" data-flow="${f.id}" aria-pressed="${i===0}"><b>${tbc(f.name)}</b><small>${f.what}</small></button>`).join('')}</div>
+ <div class="fdetail" aria-live="polite"></div></div>`;
+ paintFlow(w,false);drawLines(w);
+ if(window.ResizeObserver)new ResizeObserver(()=>drawLines(w)).observe(w);
+ document.fonts?.ready.then(()=>drawLines(w));
+}
+function paintFlow(w,anim=true){
+ const f=FLOWS.find(x=>x.id===w.dataset.sel);
+ $$('button[data-flow]',w).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.flow===f.id)));
+ $('.fdetail',w).innerHTML=`<div class="${anim?'swap':''}"><h3>${tbc(f.name)}</h3><dl><dt>What it receives</dt><dd>${tbc(f.gets)}</dd><dt>Why</dt><dd>${tbc(f.why)}</dd></dl></div>`;
+ $$('.line',w).forEach(l=>l.classList.toggle('on',l.dataset.flow===f.id));
+}
+function drawLines(w){
+ const root=$('.flow',w);if(!root)return;const svg=$('svg.lines',root);
+ if(getComputedStyle(svg).display==='none'||!root.offsetHeight)return;
+ const R=root.getBoundingClientRect(),you=$('.you',root).getBoundingClientRect();
+ const x1=you.right-R.left,y1=you.top+you.height/2-R.top;
+ svg.innerHTML=$$('button[data-flow]',root).map(b=>{const r=b.getBoundingClientRect(),x2=r.left-R.left-(b.getAttribute('aria-pressed')==='true'?5:0),y2=r.top+r.height/2-R.top,mx=(x1+x2)/2;return `<path class="line${b.dataset.flow===w.dataset.sel?' on':''}" data-flow="${b.dataset.flow}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`;}).join('');
+}
+function initJourney(w){
+ w.dataset.sel='1';
+ w.innerHTML=`<div class="legend"><span><i></i>Atty</span><span><i class="p"></i>People</span></div><div class="journey" role="group" aria-label="Homebuying steps">${JOURNEY.map((s,i)=>`<button type="button" class="step" data-step="${i}" aria-pressed="${i===1}"><span class="num">STEP ${i+1}</span><b>${s.name}</b><span class="bar" aria-hidden="true"><i style="height:${s.ai}%"></i><i></i></span><span class="flag">${s.ai>=60?'Atty leads':'People lead'}</span></button>`).join('')}</div><div class="jd" aria-live="polite"></div>`;
+ paintJourney(w,false);
+}
+function paintJourney(w,anim=true){
+ const i=+w.dataset.sel,s=JOURNEY[i];
+ $$('[data-step]',w).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.step===i)));
+ $('.jd',w).innerHTML=`<div class="jdetail ${anim?'swap':''}"><div><h4>What Atty does</h4><p>${tbc(s.atty)}</p></div><div><h4>Where people come in</h4><p>${tbc(s.person)}</p></div></div>`;
+}
+const COSTS=[{id:'tax',label:'Property tax',v:450,c:'#5E9A52'},{id:'ins',label:'Home insurance',v:120,c:'#9CC08A'},{id:'pmi',label:'Mortgage insurance',v:140,c:'#C7DDB8'},{id:'up',label:'Maintenance',v:250,c:'#E58A48'}];
+const usd=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
+function initCosts(w){w.on=new Set();paintCosts(w);}
+function paintCosts(w){
+ const parts=[{v:2200,c:'#00783A'},...COSTS.filter(c=>w.on.has(c.id))];
+ const total=parts.reduce((a,b)=>a+b.v,0),max=2200+COSTS.reduce((a,b)=>a+b.v,0);
+ w.innerHTML=`<div class="costs"><div class="total"><strong>${usd(total)}</strong><span>per month</span></div>
+ <div class="stack" aria-hidden="true">${parts.map(p=>`<span style="width:${p.v/max*100}%;background:${p.c}"></span>`).join('')}</div>
+ <div class="toggles" role="group" aria-label="Add costs">${COSTS.map(c=>`<button type="button" data-cost="${c.id}" aria-pressed="${w.on.has(c.id)}">${w.on.has(c.id)?'−':'+'} ${c.label} ${usd(c.v)}</button>`).join('')}</div>
+ <p class="fine">${w.on.size?`${usd(total-2200)} a month more than principal and interest alone.`:'Starts from a sample $2,200 principal-and-interest payment.'} Example figures, not a quote.</p></div>`;
+}
+
+/* ===== clicks ===== */
+let toastT;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2400);}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.chip){const r=SE.search(b.dataset.chip)[0];if(r)go('q/'+r.x.id,{from:b});}
+ else if(b.dataset.flow){const w=b.closest('.widget');w.dataset.sel=b.dataset.flow;paintFlow(w);drawLines(w);}
+ else if(b.dataset.step){const w=b.closest('.widget');w.dataset.sel=b.dataset.step;paintJourney(w);}
+ else if(b.dataset.cost){const w=b.closest('.widget');w.on.has(b.dataset.cost)?w.on.delete(b.dataset.cost):w.on.add(b.dataset.cost);paintCosts(w);$(`[data-cost="${b.dataset.cost}"]`,w)?.focus();}
+ else if(b.dataset.copy){try{await navigator.clipboard.writeText(b.dataset.copy);toast('Question copied');}catch{toast('Select the question to copy it');}}
+});
+
+/* ===== boot ===== */
+(function(){if(!location.hash||location.hash==='#')hist('replaceState','#/');render(parse(location.hash),null,true);})();
+</script>
+</body>
+</html>
