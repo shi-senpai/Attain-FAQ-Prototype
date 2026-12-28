@@ -28,7 +28,7 @@ Open the [live prototype](https://shi-senpai.github.io/Attain-FAQ-Prototype/). T
 
 ## Built with
 
-HTML, CSS and JavaScript in a single file, built with Claude.
+HTML, CSS and JavaScript
 
 ## Status
 
